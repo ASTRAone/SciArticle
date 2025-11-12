@@ -1,0 +1,1 @@
+export { ModalEditWallpaper } from './ModalEditWallpaper';

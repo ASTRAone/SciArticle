@@ -1,0 +1,1 @@
+export { TabMailing } from './Mailing';

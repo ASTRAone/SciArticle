@@ -1,0 +1,1 @@
+export { PageableTable } from './PageableTable';

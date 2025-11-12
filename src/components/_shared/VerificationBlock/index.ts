@@ -1,0 +1,1 @@
+export { VerificationBlock } from './VerificationBlock';

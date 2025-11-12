@@ -1,0 +1,1 @@
+export { PopularPublications } from './PopularPublications';

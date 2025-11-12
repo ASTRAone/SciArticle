@@ -1,0 +1,48 @@
+import React from 'react';
+import toast, { Toast } from 'react-hot-toast';
+
+import { Icon } from '@components/_shared/Icon';
+import { CustomTypography } from '@components/_shared/Typography';
+
+type Props = {
+  title?: string;
+  text?: string;
+  hasClose?: boolean;
+  toastItem?: Toast;
+};
+
+// TODO добавить основной цвет
+export const ToastError: React.FC<Props> = ({ title, text, hasClose = true, toastItem }) => {
+  const onClose = () => toast.dismiss(toastItem?.id);
+
+  return (
+    <div className="flex items-center gap-[15px] relative p-[15px] min-w-[346px] border-2 rounded-lg border-primary-alert-200 bg-red-100">
+      <Icon
+        type="circle-error"
+        className="text-primary-alert-200 shrink-0"
+      />
+      <div>
+        {title && (
+          <CustomTypography className="text-base font-bold text-black truncate max-w-[383px] ">
+            {title}
+          </CustomTypography>
+        )}
+        {text && (
+          <CustomTypography className="text-sm text-black truncate max-w-[383px]">
+            {text}
+          </CustomTypography>
+        )}
+      </div>
+
+      {hasClose && (
+        <Icon
+          type="close"
+          className="w-[14px] absolute top-[10px] right-[10px] cursor-pointer"
+          onClick={onClose}
+        />
+      )}
+    </div>
+  );
+};
+
+export type { Props as PropsToastError };

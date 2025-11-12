@@ -1,0 +1,1 @@
+export { ModalConfirmProfile } from './ModalConfirmProfile';

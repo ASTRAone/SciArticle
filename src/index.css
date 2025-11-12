@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  background: #F3F6FF; 
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* * {
+  scrollbar-color: #99aec7 #e0e9f5;
+  scrollbar-width: 3px!important
+} */
+
+::-webkit-scrollbar {
+  height: 12px;
+  width: 12px;
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background:  #99aec7;
+  -webkit-border-radius: 1ex;
+  -webkit-box-shadow: 0px 1px 2px  #99aec7;
+}
+
+::-webkit-scrollbar-corner {
+  background:  #99aec7;
+}
+
+/* полоса прокрутки (скроллбар) */
+::-webkit-scrollbar {
+  width: 3px; /* ширина для вертикального скролла */
+  background-color: #e0e9f5;
+}
+
+/* ползунок скроллбара */
+/* ::-webkit-scrollbar-thumb {
+  background-color: #99aec7;
+  border-radius: 5em;
+} */

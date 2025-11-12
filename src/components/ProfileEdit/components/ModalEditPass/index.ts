@@ -1,0 +1,1 @@
+export { ModalEditPass } from './ModalEditPass';

@@ -1,0 +1,117 @@
+variables:
+  DOCKER_DRIVER: overlay2
+
+image:
+  name: docker/compose:latest
+
+
+stages:
+  - build
+  - deploy
+
+
+before_script:
+  - apk add --update make
+  - apk add --update bash
+  - apk add --update git
+  - make build-env
+  - apk add --no-cache docker-compose
+  - docker version
+  - docker-compose version
+
+
+build:stable:
+  stage: build
+  image: docker:latest
+  tags:
+    - docker
+  script:
+    - export BUILD=stable && export VERSION=latest && make build
+  only:
+    - tags
+  except:
+    - branches
+
+build:dev:
+  stage: build
+  image: docker:latest
+  tags:
+    - docker
+  script:
+    - export BUILD=develop && export VERSION=latest && make build
+  only:
+    - branches
+    - develop
+  except:
+    - tags
+
+build:prod:
+  image: docker:latest
+  before_script:
+    - apk add --update make
+    - apk add --update bash
+    - export BUILD=production && make build-env
+  stage: build
+  script:
+    - export BUILD=production && export VERSION=latest && export USER=$CI_DEPLOY_USER
+      && export PASSWORD=$CI_DEPLOY_PASSWORD && make build && make push-image
+  only:
+    - tags
+  except:
+    - branches
+  when: manual
+
+
+deploy:stable:
+  image: docker:latest
+  stage: deploy
+  tags:
+    - docker
+  script:
+    - export BUILD=stable && export VERSION=latest && make deploy
+  only:
+    - tags
+  except:
+    - branches
+
+deploy:dev:
+  image: docker:latest
+  stage: deploy
+  tags:
+    - docker
+  script:
+    - export BUILD=develop && export VERSION=latest && make deploy
+  only:
+    - branches
+      - develop
+  except:
+    - tags
+
+deploy_prod:
+  image: docker:latest
+  before_script:
+    - apk add --update make
+    - apk add --update bash
+    - which ssh-agent || (apk add --update openssh-client)
+    - eval $(ssh-agent)
+    - echo "$SSH_PRIVATE_KEY" | base64 -d | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - export BUILD=production && make build-env
+  stage: deploy
+  when: manual
+  allow_failure: false
+  script:
+    - scp -o stricthostkeychecking=no .env $PROD_URL:/home/SciArticle_Front/
+    - scp -o stricthostkeychecking=no Makefile $PROD_URL:/home/SciArticle_Front/
+    - scp -o stricthostkeychecking=no deployment/docker-compose-prod.yml $PROD_URL:/home/SciArticle_Front/deployment
+    - ssh -o stricthostkeychecking=no $PROD_URL "cd /home/SciArticle_Front/ && export USER=$CI_DEPLOY_USER &&
+      export PASSWORD=$CI_DEPLOY_PASSWORD && export BUILD=production && export VERSION=latest && make down"
+    - ssh -o stricthostkeychecking=no $PROD_URL "cd /home/SciArticle_Front/ && export USER=$CI_DEPLOY_USER &&
+      export PASSWORD=$CI_DEPLOY_PASSWORD && export BUILD=production && export VERSION=latest && make deploy"
+  only:
+    - tags
+  except:
+    - branches
+  tags:
+    - docker

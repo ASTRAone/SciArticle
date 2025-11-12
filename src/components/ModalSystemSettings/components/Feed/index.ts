@@ -1,0 +1,1 @@
+export { TabFeed } from './Feed';

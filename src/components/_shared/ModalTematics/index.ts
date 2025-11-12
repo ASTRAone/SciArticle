@@ -1,0 +1,1 @@
+export { ModalTematics } from './ModalTematics';

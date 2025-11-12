@@ -1,0 +1,27 @@
+import React from 'react';
+
+export const TagIcon: React.FC = () => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path
+        d="M9.20001 18L13.7 6H14.8L10.3 18H9.20001Z"
+        fill="#1C2E45"
+        fillOpacity="0.6"
+      />
+      <path
+        d="M15.1 17H16.3L20 12L16.3 7H15L18.8 12L15.1 17Z"
+        fill="#1C2E45"
+        fillOpacity="0.6"
+      />
+      <path
+        d="M8.9 17H7.7L4 12L7.7 7H9L5.2 12L8.9 17Z"
+        fill="#1C2E45"
+        fillOpacity="0.6"
+      />
+    </svg>
+  );
+};

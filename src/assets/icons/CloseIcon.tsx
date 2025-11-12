@@ -1,0 +1,17 @@
+import React from 'react';
+
+export const CloseIcon: React.FC = () => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path
+        d="M20 4L19 4.01L12 11L5 4.01L4 4V5L11 12L4 19V20H5L12 13L19 20H20V19L13 12L20 5V4Z"
+        fill="#1C2E45"
+        fillOpacity="0.6"
+      />
+    </svg>
+  );
+};

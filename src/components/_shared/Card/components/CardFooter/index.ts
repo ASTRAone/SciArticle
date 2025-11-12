@@ -1,0 +1,1 @@
+export { CustomCardFooter } from './CardFooter';

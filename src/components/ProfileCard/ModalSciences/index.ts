@@ -1,0 +1,1 @@
+export { ModalSciences } from './ModalSciences';

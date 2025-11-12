@@ -1,0 +1,1 @@
+export { ModalAppError } from './ModalAppError';

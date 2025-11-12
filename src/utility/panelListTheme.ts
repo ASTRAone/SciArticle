@@ -1,0 +1,68 @@
+import { ListStylesType } from '@material-tailwind/react';
+
+type PropsStyles = {
+  list: ListStylesType;
+};
+
+export const panelListTheme: PropsStyles = {
+  list: {
+    defaultProps: {
+      ripple: true,
+      className: '',
+    },
+    styles: {
+      base: {
+        list: {
+          display: 'flex',
+          flexDirection: 'flex-col',
+          gap: 'gap-1',
+          minWidth: 'min-w-[240px]',
+          p: 'p-2',
+          fontFamily: 'font-sans',
+          fontSize: 'text-base',
+          fontWeight: 'font-normal',
+          color: 'text-blue-gray-700',
+        },
+        item: {
+          initial: {
+            display: 'flex',
+            alignItems: 'items-center',
+            width: 'w-full',
+            padding: 'p-3',
+            borderRadius: 'rounded-r-lg',
+            textAlign: 'text-start',
+            lightHeight: 'leading-tight',
+            transition: 'transition-all',
+            bg: 'hover:bg-sub-primary-100 hover:bg-opacity-80 focus:bg-sub-primary-100 focus:bg-opacity-80 active:bg-sub-primary-100 active:bg-opacity-80',
+            color: 'hover:text-blue-gray-900 focus:text-blue-gray-900 active:text-blue-gray-900',
+            outline: 'outline-none',
+          },
+          selected: {
+            bg: 'bg-sub-primary-100',
+            color: 'text-blue-gray-700',
+          },
+          disabled: {
+            opacity: 'opacity-50',
+            cursor: 'cursor-not-allowed',
+            pointerEvents: 'pointer-events-none',
+            userSelect: 'select-none',
+            bg: 'hover:bg-transparent focus:bg-transparent active:bg-transparent',
+            color: 'hover:text-blue-gray-500 focus:text-blue-gray-500 active:text-blue-gray-500',
+          },
+        },
+        itemPrefix: {
+          display: 'grid',
+          placeItems: 'place-items-center',
+          marginRight: 'mr-4',
+        },
+        itemSuffix: {
+          display: 'grid',
+          placeItems: 'place-items-center',
+          marginRight: 'ml-auto justify-self-end',
+        },
+      },
+    },
+  },
+};
+
+export type { PropsStyles as PanelListStyleProps };
